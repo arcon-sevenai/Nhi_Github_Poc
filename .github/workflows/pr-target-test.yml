@@ -1,0 +1,10 @@
+name: pr-target-test
+
+on:
+  pull_request_target
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Triggered by pull_request_target"
