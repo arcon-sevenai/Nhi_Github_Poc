@@ -5,19 +5,18 @@ namespace Arcon.Identity.Auth
     /// <summary>
     /// Issues service tokens.
     ///
-    /// The signing key below is REMOVED in a later commit. After that commit the
-    /// identity must still appear in the inventory, with status
-    /// "Removed from code, still in git history" -- deleting a secret from the
-    /// working tree does not rotate it, and the inventory has to keep saying so.
+    /// The signing key was moved out of source in this commit. The inventory must
+    /// STILL carry it, with status "Removed from code, still in git history":
+    /// deleting a secret from the working tree does not rotate it, and it stays
+    /// readable in every clone. The JWT below is untouched and must stay "Live in code".
     /// </summary>
     public static class TokenIssuer
     {
-        // HARDCODED-SECRET-KEY -> SensitiveVariableCodeScan
-        // (HARDCODED-SECRET-KEY has no dedicated enum value, so it folds into the
-        //  generic type while ScanRuleId still records the specific rule.)
-        private const string signing_key = "Kp2mQx9Lw4TdZr7Hq2VbNmXp9RtLw4Kd";
+        // Moved to configuration. NEGATIVE: a runtime read, not a hardcoded secret.
+        private static readonly string signing_key =
+            Environment.GetEnvironmentVariable("IDENTITY_SIGNING_KEY") ?? string.Empty;
 
-        // JWT -> JwtTokenCodeScan
+        // JWT -> JwtTokenCodeScan. Deliberately NOT removed: stays live.
         private const string bootstrapToken =
             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtYmlsbGluZyIsImlhdCI6MTcwMDAwMDAwMH0.4Kd8Zc1YeH3UaJ6Hq2VbNmXp9RtLw4Td";
 
